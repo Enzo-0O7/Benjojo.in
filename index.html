@@ -1,54 +1,159 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Enzo</title>
-  <meta name="description" content="Enzo — Student • Creator • Gamer">
-  <meta property="og:title" content="Enzo — Student • Creator • Gamer">
-  <meta property="og:description" content="Personal links & profile">
-  <meta property="og:image" content="preview.png">
-  <meta property="og:url" content="https://benjojo.in">
-  <meta property="og:type" content="website">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ben — Work &amp; Play</title>
+<meta name="description" content="Ben's site — a business student building communities, and Enzo, a gamer and creator. Pick a path.">
+<meta property="og:title" content="Ben — Work &amp; Play">
+<meta property="og:description" content="A business student building communities online, and Enzo, a gamer and creator.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://benjojo.in/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  body.landing { min-height: 100vh; display: flex; flex-direction: column; }
+  .split {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 0;
+  }
+  .path {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--space-6) var(--space-5);
+    text-decoration: none;
+    color: var(--text);
+    overflow: hidden;
+    isolation: isolate;
+    border: none;
+  }
+  .path::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.5;
+    transition: opacity 0.35s var(--ease);
+    z-index: -1;
+  }
+  .path:hover::before, .path:focus-visible::before { opacity: 0.9; }
 
-  <link rel="stylesheet" href="style.css">
+  .path.work { background: #0e0d0b; border-right: 1px solid var(--line); }
+  .path.work::before { background: radial-gradient(circle at 30% 20%, rgba(201,154,91,0.16), transparent 60%); }
+
+  .path.play { background: #08090f; }
+  .path.play::before {
+    background:
+      radial-gradient(1px 1px at 20% 30%, #fff 0, transparent 100%),
+      radial-gradient(1px 1px at 70% 60%, #fff 0, transparent 100%),
+      radial-gradient(1px 1px at 40% 80%, #fff 0, transparent 100%),
+      radial-gradient(1.5px 1.5px at 85% 20%, #fff 0, transparent 100%),
+      radial-gradient(1px 1px at 55% 15%, #fff 0, transparent 100%),
+      radial-gradient(circle at 70% 70%, rgba(124,140,255,0.18), transparent 55%);
+  }
+
+  .path .eyebrow {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-2);
+  }
+  .path.work .eyebrow { color: var(--work-accent); }
+  .path.play .eyebrow { color: var(--play-accent); }
+
+  .path h2 {
+    font-family: "Fraunces", serif;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 600;
+    margin: 0 0 var(--space-2);
+    line-height: 1.05;
+  }
+  .path p {
+    color: var(--text-muted);
+    max-width: 34ch;
+    margin: 0 0 var(--space-4);
+  }
+  .path .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+  .path.work .cta { color: var(--work-accent); }
+  .path.play .cta { color: var(--play-accent); }
+  .path .cta svg { transition: transform 0.2s var(--ease); }
+  .path:hover .cta svg { transform: translateX(4px); }
+
+  .center-mark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    display: grid;
+    place-items: center;
+    font-family: "Fraunces", serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    pointer-events: none;
+  }
+
+  @media (max-width: 760px) {
+    .split { grid-template-columns: 1fr; }
+    .path.work { border-right: none; border-bottom: 1px solid var(--line); }
+    .center-mark { display: none; }
+    .path { padding: var(--space-5) var(--space-3); min-height: 46vh; }
+  }
+</style>
 </head>
-<body>
+<body class="landing">
+<a href="#main" class="skip-link">Skip to content</a>
 
-    <main class="page center">
-    <h1 class="title">ENZO</h1>
-    <p class="subtitle">Student • Creator • Gamer</p>
+<nav class="site-nav" aria-label="Primary">
+  <a href="index.html" class="nav-mark"><span class="glyph" aria-hidden="true">B</span> Ben</a>
+</nav>
 
-    <div class="card-grid">
-      <a href="https://www.instagram.com/enzo._.0o7/" target="_blank" class="card">Instagram</a>
-      <a href="https://x.com/itz_notBenjojo" target="_blank" class="card">X (Twitter)</a>
-      <a href="https://discord.com/users/1177830717846212661" target="_blank" class="card">Discord</a>
-      <a href="https://discord.gg/k3QNphpf2z" class="card">Discord Server</a>
-      <a href="https://www.roblox.com/users/1748473204/profile" target="_blank" class="card">Roblox</a>
-      <a href="https://open.spotify.com/user/31survjyjuif72zyhnbicbpcq4pq?si=4be379e03876456c" target="_blank" class="card">Spotify</a>
-      <a href="https://steamcommunity.com/id/Enzo_O07/" target="_blank" class="card">Steam</a>
-      <a href="https://store.epicgames.com/en-US/u/702558fc71c944c6b18ea214391967bd" target="_blank" class="card">Epic Games</a>
-    </div>
-<div class="music-control">
-  <button id="musicBtn">▶ Play</button>
+<main id="main" class="split">
+  <a class="path work" href="work.html">
+    <span class="eyebrow">01 — Work</span>
+    <h2 class="display">The business<br>student.</h2>
+    <p>First-year BBA at NMIMS Hyderabad. I build and run online communities — here's what that actually looks like.</p>
+    <span class="cta">View the work
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+  </a>
 
-  <input
-    type="range"
-    id="volumeSlider"
-    min="0"
-    max="1"
-    step="0.01"
-    value="0.5"
-  >
-</div>
+  <a class="path play" href="gaming.html">
+    <span class="eyebrow">02 — Play</span>
+    <h2 class="display">Enzo, the<br>gamer.</h2>
+    <p>Student • Creator • Gamer. Discord, Roblox, Steam, Spotify, and everywhere else I hang out.</p>
+    <span class="cta">Enter the hub
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+  </a>
 
-<audio id="bgMusic" loop>
-  <source src="music.mp3" type="audio/mpeg">
-</audio>
+  <div class="center-mark" aria-hidden="true">B</div>
+</main>
 
-    <a href="about.html" class="about-btn">About / More</a>
-  </main>
+<footer class="site-footer">
+  <span>&copy; <span id="year"></span> Ben</span>
+  <ul class="footer-links">
+    <li><a href="work.html">Work</a></li>
+    <li><a href="gaming.html">Gaming</a></li>
+  </ul>
+</footer>
 
-  <script src="script.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
