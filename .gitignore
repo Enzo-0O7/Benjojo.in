@@ -1,4 +1,7 @@
 .vscode/
 node_modules/
+.next/
+out/
 .DS_Store
 Thumbs.db
+.env*
