@@ -1,10 +1,25 @@
+'use client';
+
+import { Monitor, Layers, Sparkles, Wrench } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { SectionHeading } from '@/components/layout/SectionHeading';
 import { skills } from '@/data/skills';
 import { Badge } from '@/components/ui/Badge';
 
+const reveal = {
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0 }
+};
+
+const iconMap = {
+  Frontend: Monitor,
+  Product: Sparkles,
+  Tools: Wrench
+};
+
 export function SkillsSection() {
   return (
-    <section id="skills" className="container border-t border-white/10 py-24 sm:py-28">
+    <motion.section id="skills" className="container border-t border-white/10 py-24 sm:py-28" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={reveal} transition={{ duration: 0.6, ease: 'easeOut' }}>
       <SectionHeading
         eyebrow="Skills"
         title="Technical skills and strategic strengths for polished digital work."
@@ -15,9 +30,17 @@ export function SkillsSection() {
         {skills.map((category) => (
           <article key={category.title} className="rounded-[2rem] border border-white/10 bg-surface p-6 shadow-surface">
             <div className="mb-6 flex items-center justify-between gap-4">
-              <div>
-                <h3 className="text-xl font-semibold text-white">{category.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-muted">{category.summary}</p>
+              <div className="flex items-center gap-3">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-3xl bg-accent/10 text-accent">
+                  {(() => {
+                    const Icon = iconMap[category.title as keyof typeof iconMap] ?? Layers;
+                    return <Icon size={18} />;
+                  })()}
+                </span>
+                <div>
+                  <h3 className="text-xl font-semibold text-white">{category.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-muted">{category.summary}</p>
+                </div>
               </div>
               <Badge>{category.title}</Badge>
             </div>
@@ -41,6 +64,6 @@ export function SkillsSection() {
           </article>
         ))}
       </div>
-    </section>
+    </motion.section>
   );
 }

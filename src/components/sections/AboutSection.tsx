@@ -1,9 +1,17 @@
+'use client';
+
+import { motion } from 'framer-motion';
 import { SectionHeading } from '@/components/layout/SectionHeading';
 import { Badge } from '@/components/ui/Badge';
 
+const reveal = {
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0 }
+};
+
 export function AboutSection() {
   return (
-    <section id="about" className="container border-t border-white/10 py-24 sm:py-28">
+    <motion.section id="about" className="container border-t border-white/10 py-24 sm:py-28" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={reveal} transition={{ duration: 0.6, ease: 'easeOut' }}>
       <div className="grid gap-16 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
         <div>
           <SectionHeading
@@ -50,6 +58,6 @@ export function AboutSection() {
           </div>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

@@ -1,11 +1,14 @@
-import type { ComponentType } from 'react';
-import { ArrowUpRight, Discord, ExternalLink, Gamepad2, Instagram, Music2, Twitter } from 'lucide-react';
+'use client';
+
+import type { LucideIcon } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, Gamepad2, Instagram, MessageCircle, Music2, Twitter } from 'lucide-react';
+import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { gamingLinks } from '@/data/gaming';
 import { SectionHeading } from '@/components/layout/SectionHeading';
 
-const iconMap: Record<string, ComponentType<{ size?: number }>> = {
-  Discord: Discord,
+const iconMap: Record<string, LucideIcon> = {
+  Discord: MessageCircle,
   Steam: Gamepad2,
   Spotify: Music2,
   Roblox: ExternalLink,
@@ -16,7 +19,7 @@ const iconMap: Record<string, ComponentType<{ size?: number }>> = {
 
 export function GamingSection() {
   return (
-    <section id="gaming" className="container border-t border-white/10 py-24 sm:py-28">
+    <motion.section id="gaming" className="container border-t border-white/10 py-24 sm:py-28" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.6, ease: 'easeOut' }}>
       <SectionHeading
         eyebrow="Gaming"
         title="A refined view of my community and gaming identity."
@@ -50,6 +53,6 @@ export function GamingSection() {
           );
         })}
       </div>
-    </section>
+    </motion.section>
   );
 }

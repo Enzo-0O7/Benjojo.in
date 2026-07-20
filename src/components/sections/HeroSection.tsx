@@ -1,5 +1,7 @@
+'use client';
+
 import { motion } from 'framer-motion';
-import { ArrowDown, ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowDown, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 
 const appear = {

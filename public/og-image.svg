@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090B" />
+      <stop offset="100%" stop-color="#14141A" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <rect x="64" y="64" width="1072" height="502" rx="40" fill="#111118" opacity="0.95" />
+  <text x="96" y="210" font-family="Inter, system-ui, sans-serif" font-size="62" fill="#FFFFFF" font-weight="700">Abhinav</text>
+  <text x="96" y="290" font-family="Inter, system-ui, sans-serif" font-size="36" fill="#A1A1AA">Product Designer & Builder crafting premium digital experiences.</text>
+  <text x="96" y="390" font-family="Inter, system-ui, sans-serif" font-size="24" fill="#3B82F6">www.benjojo.in</text>
+</svg>

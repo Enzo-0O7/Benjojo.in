@@ -1,8 +1,16 @@
+'use client';
+
+import { motion } from 'framer-motion';
 import { SectionHeading } from '@/components/layout/SectionHeading';
+
+const reveal = {
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0 }
+};
 
 export function EducationSection() {
   return (
-    <section id="education" className="container border-t border-white/10 py-24 sm:py-28">
+    <motion.section id="education" className="container border-t border-white/10 py-24 sm:py-28" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={reveal} transition={{ duration: 0.6, ease: 'easeOut' }}>
       <SectionHeading
         eyebrow="Education"
         title="Academic foundations that support design, strategy, and product thinking."
@@ -30,6 +38,6 @@ export function EducationSection() {
           <p className="mt-4 text-sm leading-7 text-muted">Combining business acumen with product thinking to build experiences that are meaningful, measurable, and beautifully executed.</p>
         </article>
       </div>
-    </section>
+    </motion.section>
   );
 }

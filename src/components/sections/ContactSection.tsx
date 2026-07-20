@@ -3,7 +3,9 @@
 import { useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 import { ArrowRight, Github, Mail, MessageCircle } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/Button';
+import { useToast } from '@/components/ui/ToastProvider';
 
 const contactLinks = [
   {
@@ -30,25 +32,42 @@ export function ContactSection() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
-  const [status, setStatus] = useState('');
+  const [loading, setLoading] = useState(false);
+  const { toast } = useToast();
 
   const canSubmit = useMemo(() => name.trim().length > 0 && email.trim().length > 0 && message.trim().length > 0, [name, email, message]);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-
     if (!canSubmit) {
-      setStatus('Please complete the form before sending.');
+      toast('Please complete the form before sending.', 'error');
       return;
     }
 
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
-    window.location.href = `mailto:hello@abhinav.in?subject=Portfolio inquiry from ${encodeURIComponent(name)}&body=${body}`;
-    setStatus('A draft email has been opened in your mail client.');
+    setLoading(true);
+
+    const response = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, message })
+    });
+
+    const result = await response.json();
+    setLoading(false);
+
+    if (!response.ok) {
+      toast(result.error ?? 'Unable to send your message at this time.', 'error');
+      return;
+    }
+
+    toast('Message sent successfully. I will reply shortly.', 'success');
+    setName('');
+    setEmail('');
+    setMessage('');
   };
 
   return (
-    <section id="contact" className="container border-t border-white/10 py-24 sm:py-28">
+    <motion.section id="contact" className="container border-t border-white/10 py-24 sm:py-28" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.6, ease: 'easeOut' }}>
       <div className="grid gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
         <div>
           <div className="mb-8 rounded-[2rem] border border-white/10 bg-surface p-10 shadow-surface">
@@ -111,10 +130,9 @@ export function ContactSection() {
                 className="w-full rounded-3xl border border-white/10 bg-[#111118] px-4 py-3 text-white outline-none transition focus:border-accent"
               />
             </label>
-            {status ? <p className="text-sm text-muted">{status}</p> : null}
             <div className="flex items-center justify-between gap-4">
-              <Button type="submit" disabled={!canSubmit} className="w-full justify-center">
-                Send message
+              <Button type="submit" disabled={!canSubmit || loading} className="w-full justify-center">
+                {loading ? 'Sending…' : 'Send message'}
               </Button>
               <span className="hidden items-center gap-2 text-sm text-muted sm:inline-flex">
                 Fast response <ArrowRight size={16} />
@@ -123,6 +141,6 @@ export function ContactSection() {
           </form>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

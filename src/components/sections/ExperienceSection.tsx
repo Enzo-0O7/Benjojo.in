@@ -1,9 +1,17 @@
+'use client';
+
+import { motion } from 'framer-motion';
 import { SectionHeading } from '@/components/layout/SectionHeading';
 import { experience } from '@/data/experience';
 
+const reveal = {
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0 }
+};
+
 export function ExperienceSection() {
   return (
-    <section id="experience" className="container border-t border-white/10 py-24 sm:py-28">
+    <motion.section id="experience" className="container border-t border-white/10 py-24 sm:py-28" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={reveal} transition={{ duration: 0.6, ease: 'easeOut' }}>
       <SectionHeading
         eyebrow="Experience"
         title="A concise timeline of roles, outcomes, and impact."
@@ -31,6 +39,6 @@ export function ExperienceSection() {
           </article>
         ))}
       </div>
-    </section>
+    </motion.section>
   );
 }

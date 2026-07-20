@@ -6,7 +6,6 @@ import { ArrowRight, Github } from 'lucide-react';
 import { projects } from '@/data/projects';
 import { Badge } from '@/components/ui/Badge';
 import { SectionHeading } from '@/components/layout/SectionHeading';
-import { Button } from '@/components/ui/Button';
 
 const cardVariants = {
   hidden: { opacity: 0, y: 24 },
