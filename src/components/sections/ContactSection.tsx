@@ -10,20 +10,20 @@ import { useToast } from '@/components/ui/ToastProvider';
 const contactLinks = [
   {
     label: 'Email',
-    value: 'hello@abhinav.in',
-    href: 'mailto:hello@abhinav.in',
+    value: 'contact@benjojo.in',
+    href: 'mailto:contact@benjojo.in',
     icon: Mail
   },
   {
     label: 'GitHub',
-    value: 'github.com/abhinav',
-    href: 'https://github.com/abhinav',
+    value: 'github.com/Enzo-0O7',
+    href: 'https://github.com/Enzo-0O7',
     icon: Github
   },
   {
     label: 'Discord',
-    value: 'abhinav#1234',
-    href: 'https://discord.com',
+    value: 'Enzo',
+    href: 'https://discord.com/users/1177830717846212661',
     icon: MessageCircle
   }
 ];

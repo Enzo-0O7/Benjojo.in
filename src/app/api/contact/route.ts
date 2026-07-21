@@ -1,75 +1,217 @@
-import { NextResponse } from 'next/server';
-import { Resend } from 'resend';
-import { contactSchema } from '@/lib/validators';
+import { NextRequest, NextResponse } from "next/server";
 
-function getResendClient() {
-  if (!process.env.RESEND_API_KEY) {
-    return null;
-  }
-
-  return new Resend(process.env.RESEND_API_KEY);
-}
-
-const limiter = new Map<string, { count: number; lastRequest: number }>();
-const WINDOW_MS = 60 * 1000;
-const MAX_REQUESTS = 6;
-
-async function rateLimit(ip: string) {
-  const now = Date.now();
-  const record = limiter.get(ip);
-
-  if (!record) {
-    limiter.set(ip, { count: 1, lastRequest: now });
-    return true;
-  }
-
-  if (now - record.lastRequest > WINDOW_MS) {
-    limiter.set(ip, { count: 1, lastRequest: now });
-    return true;
-  }
-
-  if (record.count >= MAX_REQUESTS) {
-    return false;
-  }
-
-  limiter.set(ip, { count: record.count + 1, lastRequest: now });
-  return true;
-}
-
-export async function POST(request: Request) {
-  const ip = request.headers.get('x-forwarded-for') ?? request.headers.get('x-real-ip') ?? 'unknown';
-  const allowed = await rateLimit(ip);
-  if (!allowed) {
-    return NextResponse.json({ error: 'Too many requests. Please wait a moment and try again.' }, { status: 429 });
-  }
-
-  const json = await request.json();
-  const parsed = contactSchema.safeParse(json);
-
-  if (!parsed.success) {
-    return NextResponse.json({ error: parsed.error.errors.map((error) => error.message).join(' ') }, { status: 400 });
-  }
-
-  const { name, email, message } = parsed.data;
-
+export async function POST(req: NextRequest) {
   try {
-    const resend = getResendClient();
-    if (!resend) {
+    // -------------------------------
+    // Parse Request
+    // -------------------------------
+    const { name, email, message } = await req.json();
+
+    if (!name || !email || !message) {
       return NextResponse.json(
-        { error: 'Email service is not configured. Please set RESEND_API_KEY.' },
+        {
+          success: false,
+          error: "Please fill in all required fields.",
+        },
+        { status: 400 }
+      );
+    }
+
+    // -------------------------------
+    // Discord Webhook
+    // -------------------------------
+    const webhook = process.env.DISCORD_WEBHOOK_URL;
+
+    if (!webhook) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Discord webhook is not configured.",
+        },
         { status: 500 }
       );
     }
 
-    await resend.emails.send({
-      from: process.env.RESEND_FROM_EMAIL ?? 'hello@abhinav.in',
-      to: [process.env.CONTACT_RECEIVER_EMAIL ?? 'hello@abhinav.in'],
-      subject: `New message from ${name}`,
-      html: `<p><strong>Name:</strong> ${name}</p><p><strong>Email:</strong> ${email}</p><p><strong>Message:</strong></p><p>${message.replace(/\n/g, '<br/>')}</p>`
+    // -------------------------------
+    // Cloudflare Headers
+    // -------------------------------
+    const country = req.headers.get("cf-ipcountry") ?? "Unknown";
+    const city = req.headers.get("cf-ipcity") ?? "Unknown";
+
+    const ip =
+      req.headers.get("cf-connecting-ip") ??
+      req.headers.get("x-forwarded-for") ??
+      "Unknown";
+
+    const ipVersion = ip.includes(":") ? "IPv6" : "IPv4";
+
+    const userAgent = req.headers.get("user-agent") ?? "Unknown";
+
+    // -------------------------------
+    // Device Detection
+    // -------------------------------
+    const device = /Mobile|Android|iPhone|iPad/i.test(userAgent)
+      ? "📱 Mobile"
+      : "💻 Desktop";
+
+    // -------------------------------
+    // Browser Detection
+    // -------------------------------
+    let browser = "Unknown";
+
+    if (/Edg/i.test(userAgent))
+      browser = "Microsoft Edge";
+    else if (/Chrome/i.test(userAgent))
+      browser = "Google Chrome";
+    else if (/Firefox/i.test(userAgent))
+      browser = "Mozilla Firefox";
+    else if (/Safari/i.test(userAgent) && !/Chrome/i.test(userAgent))
+      browser = "Safari";
+
+    // -------------------------------
+    // Operating System
+    // -------------------------------
+    let os = "Unknown";
+
+    if (/Windows/i.test(userAgent))
+      os = "Windows";
+    else if (/Macintosh|Mac OS/i.test(userAgent))
+      os = "macOS";
+    else if (/Android/i.test(userAgent))
+      os = "Android";
+    else if (/iPhone|iPad/i.test(userAgent))
+      os = "iOS";
+    else if (/Linux/i.test(userAgent))
+      os = "Linux";
+
+    // -------------------------------
+    // Discord Request
+    // -------------------------------
+    const discordResponse = await fetch(webhook, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        content: "<@1177830717846212661>",
+
+        allowed_mentions: {
+          users: ["1177830717846212661"],
+        },
+
+        username: "Benjojo Contact Bot",
+
+        avatar_url: "https://benjojo.in/favicon.ico",
+
+        embeds: [
+          {
+            title: "📬 New Portfolio Contact",
+
+            url: "https://benjojo.in",
+
+            description:
+              "A new message has been submitted through your portfolio contact form.",
+
+            color: 0x2563eb,
+
+            timestamp: new Date().toISOString(),
+
+            fields: [
+              {
+                name: "👤 Name",
+                value: `**${name}**`,
+                inline: true,
+              },
+              {
+                name: "📧 Email",
+                value: `[${email}](mailto:${email})`,
+                inline: true,
+              },
+              {
+                name: "🌍 Country",
+                value:
+                  city !== "Unknown"
+                    ? `${country} • ${city}`
+                    : country,
+                inline: true,
+              },
+              {
+                name: "🌐 Network",
+                value: `${ipVersion}\n||${ip}||`,
+                inline: true,
+              },
+              {
+                name: "💻 Browser",
+                value: browser,
+                inline: true,
+              },
+              {
+                name: "🖥️ OS",
+                value: os,
+                inline: true,
+              },
+              {
+                name: "📱 Device",
+                value: device,
+                inline: true,
+              },
+              {
+                name: "📄 User Agent",
+                value: `||${userAgent}||`,
+                inline: false,
+              },
+              {
+                name: "💬 Message",
+                value: `>>> ${message}`,
+                inline: false,
+              },
+            ],
+
+            thumbnail: {
+              url: "https://benjojo.in/favicon.ico",
+            },
+
+            footer: {
+              text: "Benjojo Portfolio • benjojo.in",
+              icon_url: "https://benjojo.in/favicon.ico",
+            },
+          },
+        ],
+      }),
     });
 
-    return NextResponse.json({ success: true });
+    if (!discordResponse.ok) {
+      const error = await discordResponse.text();
+
+      console.error(
+        "Discord Error:",
+        discordResponse.status,
+        error
+      );
+
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Discord webhook failed.",
+        },
+        { status: 500 }
+      );
+    }
+
+    return NextResponse.json({
+      success: true,
+      message: "Your message has been sent successfully.",
+    });
+
   } catch (error) {
-    return NextResponse.json({ error: 'Unable to send your message at this time.' }, { status: 500 });
+    console.error("Contact API Error:", error);
+
+    return NextResponse.json(
+      {
+        success: false,
+        error: "Internal server error.",
+      },
+      { status: 500 }
+    );
   }
 }

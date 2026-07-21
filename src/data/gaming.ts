@@ -2,45 +2,66 @@ import type { GamingLink } from '@/types/gaming';
 
 export const gamingLinks: GamingLink[] = [
   {
+    title: 'GitHub',
+    description: 'Explore my open-source projects, portfolio, experiments, and developer journey.',
+    href: 'https://github.com/Enzo-0O7',
+    platform: 'GitHub',
+    label: '@Enzo-0O7'
+  },
+  {
     title: 'Discord Server',
-    description: 'Join the community space for product conversations, games, and launch updates.',
-    href: 'https://discord.gg/yourserver',
+    description: 'Join my community for gaming, coding, project updates, and tech discussions.',
+    href: 'https://discord.gg/k3QNphpf2z',
     platform: 'Discord',
-    label: 'Community'
+    label: 'Join Server'
   },
   {
-    title: 'Steam Profile',
-    description: 'Discover what I play and how gaming informs my creative process.',
-    href: 'https://steamcommunity.com/id/yourprofile',
+    title: 'Steam',
+    description: 'See what I am playing, my achievements, and my gaming library.',
+    href: 'https://steamcommunity.com/id/Enzo_O07/',
     platform: 'Steam',
-    label: 'Gaming'
+    label: 'View Steam'
   },
   {
-    title: 'Spotify Mix',
-    description: 'A curated mix of tracks that shape my work and my downtime.',
-    href: 'https://open.spotify.com/user/yourprofile',
-    platform: 'Spotify',
-    label: 'Music'
-  },
-  {
-    title: 'Roblox Studio',
-    description: 'A look at the creative experiences I explore and build in Roblox.',
-    href: 'https://www.roblox.com/users/yourprofile/profile',
+    title: 'Roblox',
+    description: 'Explore my Roblox profile and the games I build and play.',
+    href: 'https://www.roblox.com/users/1748473204/profile',
     platform: 'Roblox',
-    label: 'Build'
+    label: 'Profile'
+  },
+  {
+    title: 'Spotify',
+    description: 'The playlists and music that power my coding sessions and gaming nights.',
+    href: 'https://open.spotify.com/user/31survjyjuif72zyhnbicbpcq4pq?si=4be379e03876456c',
+    platform: 'Spotify',
+    label: 'Listen'
   },
   {
     title: 'Epic Games',
-    description: 'A gateway to the games and experiences I enjoy outside of work.',
-    href: 'https://www.epicgames.com/id/yourprofile',
+    description: 'Check out my Epic Games profile and the games I enjoy.',
+    href: 'https://store.epicgames.com/en-US/u/702558fc71c944c6b18ea214391967bd',
     platform: 'Epic Games',
-    label: 'Play'
+    label: 'Epic'
   },
   {
-    title: 'Twitter',
-    description: 'Follow short updates about design, product, and creative play.',
-    href: 'https://twitter.com/yourhandle',
-    platform: 'Twitter',
-    label: '@abhinav'
+    title: 'Instagram',
+    description: 'Gaming moments, photography, and behind-the-scenes content.',
+    href: 'https://www.instagram.com/enzo._.0o7/',
+    platform: 'Instagram',
+    label: '@enzo._.0o7'
+  },
+  {
+    title: 'X (Twitter)',
+    description: 'Updates on development, technology, gaming, and personal projects.',
+    href: 'https://x.com/itz_notBenjojo',
+    platform: 'X',
+    label: '@itz_notBenjojo'
+  },
+  {
+    title: 'Discord Profile',
+    description: 'Connect with me directly on Discord.',
+    href: 'https://discord.com/users/1177830717846212661',
+    platform: 'Discord',
+    label: '@Enzo'
   }
 ];
