@@ -38,6 +38,7 @@ export function ProjectsSection() {
             key={category}
             type="button"
             onClick={() => setActiveCategory(category)}
+            aria-pressed={activeCategory === category}
             className={`rounded-full border px-4 py-2 text-sm font-medium transition ${
               activeCategory === category
                 ? 'border-accent bg-accent/10 text-white'
@@ -79,10 +80,22 @@ export function ProjectsSection() {
                 ))}
               </div>
               <div className="flex flex-wrap items-center gap-3 pt-1">
-                <a href={project.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-white transition hover:text-accent">
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`GitHub repository for ${project.title}`}
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-white transition hover:text-accent"
+                >
                   <Github size={16} /> GitHub
                 </a>
-                <a href={project.demo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-muted transition hover:text-accent">
+                <a
+                  href={project.demo}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Live demo for ${project.title}`}
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-muted transition hover:text-accent"
+                >
                   Demo <ArrowRight size={16} />
                 </a>
               </div>
