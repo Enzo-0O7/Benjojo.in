@@ -99,37 +99,58 @@ export function ContactSection() {
           <p className="text-sm uppercase tracking-[0.24em] text-accent">Send a note</p>
           <form onSubmit={handleSubmit} className="mt-8 space-y-6">
             <div className="grid gap-4 sm:grid-cols-2">
-              <label className="space-y-2 text-sm text-muted">
-                <span>Name</span>
+              <div className="flex flex-col space-y-2">
+                <label htmlFor="contact-name" className="text-sm font-medium text-muted">
+                  Name <span className="text-accent" aria-hidden="true">*</span>
+                </label>
                 <input
+                  id="contact-name"
                   type="text"
+                  required
+                  aria-required="true"
                   value={name}
                   onChange={(event) => setName(event.target.value)}
                   placeholder="Your name"
-                  className="w-full rounded-3xl border border-white/10 bg-[#111118] px-4 py-3 text-white outline-none transition focus:border-accent"
+                  className="w-full rounded-3xl border border-white/10 bg-[#111118] px-4 py-3 text-white outline-none transition focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40"
                 />
-              </label>
-              <label className="space-y-2 text-sm text-muted">
-                <span>Email</span>
+              </div>
+              <div className="flex flex-col space-y-2">
+                <label htmlFor="contact-email" className="text-sm font-medium text-muted">
+                  Email <span className="text-accent" aria-hidden="true">*</span>
+                </label>
                 <input
+                  id="contact-email"
                   type="email"
+                  required
+                  aria-required="true"
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
                   placeholder="you@example.com"
-                  className="w-full rounded-3xl border border-white/10 bg-[#111118] px-4 py-3 text-white outline-none transition focus:border-accent"
+                  className="w-full rounded-3xl border border-white/10 bg-[#111118] px-4 py-3 text-white outline-none transition focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40"
                 />
-              </label>
+              </div>
             </div>
-            <label className="space-y-2 text-sm text-muted">
-              <span>Message</span>
+            <div className="flex flex-col space-y-2">
+              <div className="flex justify-between items-center text-sm font-medium text-muted">
+                <label htmlFor="contact-message">
+                  Message <span className="text-accent" aria-hidden="true">*</span>
+                </label>
+                <span className={`text-xs ${message.length > 900 ? 'text-red-400' : 'text-muted/60'}`} aria-live="polite">
+                  {message.length}/1000
+                </span>
+              </div>
               <textarea
+                id="contact-message"
+                required
+                aria-required="true"
+                maxLength={1000}
                 value={message}
                 onChange={(event) => setMessage(event.target.value)}
                 placeholder="Tell me about your project and how I can help."
                 rows={6}
-                className="w-full rounded-3xl border border-white/10 bg-[#111118] px-4 py-3 text-white outline-none transition focus:border-accent"
+                className="w-full rounded-3xl border border-white/10 bg-[#111118] px-4 py-3 text-white outline-none transition focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40"
               />
-            </label>
+            </div>
             <div className="flex items-center justify-between gap-4">
               <Button type="submit" disabled={!canSubmit || loading} className="w-full justify-center">
                 {loading ? 'Sending…' : 'Send message'}
