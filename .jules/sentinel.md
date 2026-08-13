@@ -1,0 +1,4 @@
+## 2026-08-13 - Unvalidated Public Contact Form and Payload DoS Risk
+**Vulnerability:** A public contact API endpoint (`/api/contact`) accepting arbitrary JSON payloads was implemented without validating the fields or enforcing maximum length limits. Although a validation schema (`contactSchema`) had been defined in `src/lib/validators.ts`, it was never imported or used in the API route, leaving the endpoint open to spoofing, malformed payloads, and Denial of Service (DoS) attacks via massive inputs.
+**Learning:** Defining validation schemas in shared validator files does not guarantee they are active; public API routes must explicitly bind and safe-parse incoming requests before processing or sending data to third parties (like Discord webhooks).
+**Prevention:** Always verify that every public API endpoint validates all inputs against an active schema with strict boundaries (both min and max lengths).
