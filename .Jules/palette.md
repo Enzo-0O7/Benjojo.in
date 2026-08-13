@@ -1,0 +1,5 @@
+# Palette's Journal - UX and Accessibility Learnings
+
+## 2025-08-13 - Bulletproof Accessible Form Associations & Keyboard Focus
+**Learning:** Implicit label patterns (e.g. wrapping an input directly in a label tag) can sometimes fail on older screen readers or fail to convey focus behavior correctly. Always pairing labels and inputs using explicit `htmlFor` and `id` tags provides robust screen reader announcing. Additionally, form elements must explicitly utilize `required` and `aria-required="true"` properties so that screen readers and user agents can accurately warn users when fields are incomplete, accompanied by visible required asterisks (`*`). Finally, adding standard `focus-visible:ring-2 focus-visible:outline-none` focus styles is essential for accessible keyboard tab-navigation.
+**Action:** Always prefer explicit `htmlFor`/`id` bindings over implicit wrapper labels. Pair custom focus outline states with standard keyboard focus states (`focus-visible:ring-2`) and mark required controls with both visual asterisk and standard `aria-required`/`required` attributes.
