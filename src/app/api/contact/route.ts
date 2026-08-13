@@ -1,21 +1,25 @@
 import { NextRequest, NextResponse } from "next/server";
+import { contactSchema } from "@/lib/validators";
 
 export async function POST(req: NextRequest) {
   try {
     // -------------------------------
-    // Parse Request
+    // Parse and Validate Request
     // -------------------------------
-    const { name, email, message } = await req.json();
+    const body = await req.json();
+    const parsed = contactSchema.safeParse(body);
 
-    if (!name || !email || !message) {
+    if (!parsed.success) {
       return NextResponse.json(
         {
           success: false,
-          error: "Please fill in all required fields.",
+          error: parsed.error.errors.map((item) => item.message).join(' '),
         },
         { status: 400 }
       );
     }
+
+    const { name, email, message } = parsed.data;
 
     // -------------------------------
     // Discord Webhook
