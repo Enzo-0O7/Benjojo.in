@@ -37,8 +37,9 @@ export function ProjectsSection() {
           <button
             key={category}
             type="button"
+            aria-pressed={activeCategory === category}
             onClick={() => setActiveCategory(category)}
-            className={`rounded-full border px-4 py-2 text-sm font-medium transition ${
+            className={`rounded-full border px-4 py-2 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 ${
               activeCategory === category
                 ? 'border-accent bg-accent/10 text-white'
                 : 'border-white/10 bg-white/5 text-muted hover:border-accent hover:text-white'
@@ -49,7 +50,7 @@ export function ProjectsSection() {
         ))}
       </div>
 
-      <div className="mt-12 grid gap-6 lg:grid-cols-2">
+      <div className="mt-12 grid gap-6 lg:grid-cols-2" aria-live="polite" aria-atomic="true">
         {filteredProjects.map((project, index) => (
           <motion.article
             key={project.title}
