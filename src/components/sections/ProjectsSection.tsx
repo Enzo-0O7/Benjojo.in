@@ -32,13 +32,14 @@ export function ProjectsSection() {
         description="Selected work that demonstrates how I create thoughtful digital products, polished brand systems, and practical launch experiences."
       />
 
-      <div className="mt-10 flex flex-wrap gap-3">
+      <div className="mt-10 flex flex-wrap gap-3" role="group" aria-label="Filter projects by category">
         {categories.map((category) => (
           <button
             key={category}
             type="button"
             onClick={() => setActiveCategory(category)}
-            className={`rounded-full border px-4 py-2 text-sm font-medium transition ${
+            aria-pressed={activeCategory === category}
+            className={`rounded-full border px-4 py-2 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 ${
               activeCategory === category
                 ? 'border-accent bg-accent/10 text-white'
                 : 'border-white/10 bg-white/5 text-muted hover:border-accent hover:text-white'
